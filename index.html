@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offline Games Hub</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#111;
+  color:#fff;
+}
+header, footer{
+  background:#e50914;
+  text-align:center;
+  padding:15px;
+  font-weight:bold;
+}
+.game{
+  background:#1c1c1c;
+  margin:12px;
+  padding:15px;
+  border-radius:12px;
+}
+button{
+  width:100%;
+  padding:14px;
+  margin-top:8px;
+  font-size:16px;
+  border:none;
+  border-radius:10px;
+  background:#e50914;
+  color:#fff;
+}
+.result{
+  margin-top:6px;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎮 OFFLINE GAMES HUB</header>
+
+<!-- Game 1 Cricket -->
+<div class="game">
+<h3>🏏 Mini Cricket</h3>
+<p class="result" id="cricket">Score: 0</p>
+<button onclick="playCricket()">HIT BALL</button>
+</div>
+
+<!-- Game 2 Tap -->
+<div class="game">
+<h3>👆 Tap Game</h3>
+<p class="result" id="tap">Taps: 0</p>
+<button onclick="tapGame()">TAP</button>
+</div>
+
+<!-- Game 3 Guess -->
+<div class="game">
+<h3>🎯 Guess Number</h3>
+<button onclick="guessGame()">PLAY</button>
+</div>
+
+<!-- Game 4 Dice -->
+<div class="game">
+<h3>🎲 Dice Game</h3>
+<p class="result" id="dice">-</p>
+<button onclick="diceGame()">ROLL</button>
+</div>
+
+<!-- Game 5 Coin -->
+<div class="game">
+<h3>🪙 Coin Toss</h3>
+<p class="result" id="coin">-</p>
+<button onclick="coinGame()">TOSS</button>
+</div>
+
+<footer>© 2025 White Label Games</footer>
+
+<script>
+/* Cricket */
+let cricketScore = 0;
+function playCricket(){
+  let run = Math.floor(Math.random()*7); // 0-6
+  if(run === 0){
+    alert("OUT! Game Reset");
+    cricketScore = 0;
+  }else{
+    cricketScore += run;
+    alert("You scored " + run + " runs");
+  }
+  document.getElementById("cricket").innerText = "Score: " + cricketScore;
+}
+
+/* Tap */
+let taps = 0;
+function tapGame(){
+  taps++;
+  document.getElementById("tap").innerText = "Taps: " + taps;
+}
+
+/* Guess */
+function guessGame(){
+  let num = Math.floor(Math.random()*5)+1;
+  let user = prompt("1 se 5 number guess karo");
+  if(user == num){
+    alert("🎉 Correct!");
+  }else{
+    alert("❌ Wrong! Number was " + num);
+  }
+}
+
+/* Dice */
+function diceGame(){
+  let d = Math.floor(Math.random()*6)+1;
+  document.getElementById("dice").innerText = "Dice: " + d;
+}
+
+/* Coin */
+function coinGame(){
+  let c = Math.random()<0.5 ? "HEAD" : "TAIL";
+  document.getElementById("coin").innerText = c;
+}
+</script>
+
+</body>
+</html>
